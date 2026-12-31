@@ -50,6 +50,34 @@ environment and installs the dependencies. Use `run-debug.bat` to see errors in 
 To build the executable yourself, run `run.bat` once and then `build.bat`
 (output: `dist\N9Ctrl.exe`). Pushing a `v*` tag also builds it on GitHub Actions.
 
+## Linux (KDE Plasma)
+
+The Linux version is a native Qt Quick app with the same look as the Windows version. It follows
+the system language and shares only the protocol code (`n9core.py`) and the fonts. Developed on Kubuntu 26.04 (Wayland).
+
+Download `n9ctrl_<version>_all.deb` from the [Releases](../../releases) page and install it:
+
+```bash
+sudo apt install ./n9ctrl_*_all.deb
+```
+
+The package includes a udev rule that lets the user of the active session open the dongle without
+root. Any program in that session can then talk to the dongle, not only N9Ctrl.
+
+To run from source, install the dependencies and the rule, then plug the dongle in again:
+
+```bash
+sudo apt install python3-hid python3-pyqt6 python3-pyqt6.qtqml python3-pyqt6.qtquick \
+  qml6-module-qtquick-window qml6-module-qtquick-layouts qml6-module-qtquick-templates qml6-module-qtquick-controls qt6-svg-plugins
+sudo install -m 644 packaging/linux/70-n9ctrl.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+python3 linux/n9ctrl.py
+```
+
+`packaging/linux/build-deb.sh` builds the package into `dist/`. Settings are kept in
+`~/.config/n9ctrl` and the log in `~/.local/state/n9ctrl`. The tray icon shows the battery
+percentage.
+
 ## How it works
 
 The dongle exposes a vendor HID channel that carries Airoha **RACE** commands to the headset.

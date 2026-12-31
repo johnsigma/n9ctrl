@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=N9Ctrl
+GenericName=Headset Control
+GenericName[pt_BR]=Controle do Fone
+Comment=Control the AKG N9 Hybrid through its USB dongle
+Comment[pt_BR]=Controle o AKG N9 Hybrid pelo dongle USB
+Exec=n9ctrl
+Icon=io.github.johnsigma.n9ctrl
+Categories=Qt;AudioVideo;Audio;
+Keywords=AKG;N9;headset;headphones;ANC;noise;
+Keywords[pt_BR]=AKG;N9;fone;ruído;ANC;bateria;
+StartupNotify=true
+SingleMainWindow=true

@@ -50,6 +50,34 @@ instala as dependências. Use `run-debug.bat` para ver erros num console.
 Para gerar o executável, rode `run.bat` uma vez e depois `build.bat` (sai em `dist\N9Ctrl.exe`).
 Criar uma tag `v*` no GitHub também gera o executável pelo GitHub Actions.
 
+## Linux (KDE Plasma)
+
+A versão Linux é um app nativo em Qt Quick, com o mesmo visual da versão Windows. Segue o idioma do
+sistema e compartilha só o código do protocolo (`n9core.py`) e as fontes. Desenvolvida no Kubuntu 26.04 (Wayland).
+
+Baixe `n9ctrl_<versão>_all.deb` na página de [Releases](../../releases) e instale:
+
+```bash
+sudo apt install ./n9ctrl_*_all.deb
+```
+
+O pacote inclui uma regra udev que permite ao usuário da sessão ativa abrir o dongle sem root.
+Com ela, qualquer programa dessa sessão pode falar com o dongle, não só o N9Ctrl.
+
+Para rodar pelo código-fonte, instale as dependências e a regra e reconecte o dongle:
+
+```bash
+sudo apt install python3-hid python3-pyqt6 python3-pyqt6.qtqml python3-pyqt6.qtquick \
+  qml6-module-qtquick-window qml6-module-qtquick-layouts qml6-module-qtquick-templates qml6-module-qtquick-controls qt6-svg-plugins
+sudo install -m 644 packaging/linux/70-n9ctrl.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+python3 linux/n9ctrl.py
+```
+
+`packaging/linux/build-deb.sh` gera o pacote em `dist/`. As configurações ficam em
+`~/.config/n9ctrl` e o log em `~/.local/state/n9ctrl`. O ícone da bandeja mostra a
+porcentagem da bateria.
+
 ## Como funciona
 
 O dongle tem um canal HID do fabricante que leva comandos **RACE** (Airoha) até o fone.
