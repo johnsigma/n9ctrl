@@ -1,14 +1,28 @@
 # N9Ctrl
 
-**Control the AKG N9 Hybrid headphones from Windows, through the 2.4 GHz USB dongle.**
+**Control the AKG N9 Hybrid headphones from Windows and Linux, through the 2.4 GHz USB dongle.**
 
 [Português (Brasil)](README.pt-BR.md)
 
-The official AKG app only runs on phones. N9Ctrl is a small tray app for Windows 11 that talks
+The official AKG app only runs on phones. N9Ctrl is a small tray app for Windows and Linux that talks
 to the headset through the USB dongle it ships with, so you can change noise control and most
 other settings without picking up your phone.
 
-![Noise tab](docs/img/noise.png)
+## Available for Windows and Linux
+
+| | Windows | Linux |
+|---|---|---|
+| **System** | Windows 10 and 11 | KDE Plasma (developed on Kubuntu 26.04, Wayland) |
+| **Download** | `N9Ctrl.exe` | `n9ctrl_<version>_all.deb` |
+| **Install** | [Windows guide](#windows) | [Linux guide](#linux-kde-plasma) |
+| **Battery in the tray** | Bar under the headset icon | Percentage under the headset icon |
+| **Language** | English or Portuguese, in Settings | Follows the system (English or Portuguese) |
+
+Downloads are on the [Releases](../../releases) page. Both versions have the same look and the same headset controls.
+
+| Windows | Linux |
+|---|---|
+| ![Noise tab on Windows](docs/img/noise.png) | ![Noise tab on Linux](docs/img/linux.png) |
 
 > **Unofficial project.** Not affiliated with, endorsed by or supported by AKG or HARMAN.
 > "AKG" and "N9 Hybrid" are trademarks of their owners and are used only to describe
@@ -31,14 +45,17 @@ other settings without picking up your phone.
 |---|---|
 | ![Audio tab](docs/img/audio.png) | ![Voice tab](docs/img/voice.png) |
 
-The interface is in English by default and also available in Brazilian Portuguese (Settings → Language). The tray menu follows the same setting.
+On Windows, the interface is in English by default and also available in Brazilian Portuguese (Settings → Language). On Linux it follows the system language. The tray menu uses the same language.
 
 ## Requirements
 
-- Windows 10 or 11 (with the WebView2 runtime, included in Windows 11)
+- **Windows:** Windows 10 or 11 (with the WebView2 runtime, included in Windows 11)
+- **Linux:** KDE Plasma (tested on Kubuntu 26.04)
 - AKG N9 Hybrid with its USB dongle plugged in (the headset must be connected to the dongle)
 
 ## Install
+
+### Windows
 
 **Option 1 — executable:** download `N9Ctrl.exe` from the
 [Releases](../../releases) page and run it. Windows SmartScreen may warn about an unsigned app.
@@ -50,7 +67,7 @@ environment and installs the dependencies. Use `run-debug.bat` to see errors in 
 To build the executable yourself, run `run.bat` once and then `build.bat`
 (output: `dist\N9Ctrl.exe`). Pushing a `v*` tag also builds it on GitHub Actions.
 
-## Linux (KDE Plasma)
+### Linux (KDE Plasma)
 
 The Linux version is a native Qt Quick app with the same look as the Windows version. It follows
 the system language and shares only the protocol code (`n9core.py`) and the fonts. Developed on Kubuntu 26.04 (Wayland).
@@ -81,12 +98,12 @@ percentage.
 ## How it works
 
 The dongle exposes a vendor HID channel that carries Airoha **RACE** commands to the headset.
-N9Ctrl uses [hidapi](https://github.com/trezor/cython-hidapi) for that channel,
+Both versions use [hidapi](https://github.com/trezor/cython-hidapi) for that channel. The Windows version uses
 [pywebview](https://pywebview.flowrl.com/) for the window and
-[pystray](https://github.com/moses-palmer/pystray) for the tray icon.
+[pystray](https://github.com/moses-palmer/pystray) for the tray icon; the Linux version uses Qt Quick (PyQt6) for both.
 The commands are documented in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
-Settings and a small rotating log are kept in `%APPDATA%\N9Ctrl`.
+On Windows, settings and a small rotating log are kept in `%APPDATA%\N9Ctrl`.
 
 ## Safety
 
