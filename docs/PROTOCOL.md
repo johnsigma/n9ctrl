@@ -63,7 +63,7 @@ All values were verified by setting, reading back and restoring.
 | Voice prompts | `0x0901` `01 00` → `f[9]` | `0x0900` `01 00 <0/1>` | |
 | Smart Talk | `0x0060` → on, delay | `0x0061` `<on> <delay>` | official app only offers it over Bluetooth |
 | Chat optimizer | `0x0053` | `0x0052` `<0/1>` | not shown in the official app |
-| Audio source | `0x0055` | — | read only in N9Ctrl (switching would drop the dongle link) |
+| Audio source | `0x0055` → `f[7]` (0 Bluetooth, 1 dongle, 2 P2 cable) | `0x0054` `<0/1>` | tested both ways: with Bluetooth as the source, the headset still accepts commands through the dongle |
 
 ## Not implemented (yet)
 

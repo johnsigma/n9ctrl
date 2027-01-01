@@ -16,7 +16,7 @@ a maioria das configurações sem pegar o celular.
 | **Download** | `N9Ctrl.exe` | `n9ctrl_<versão>_all.deb` |
 | **Instalação** | [Guia do Windows](#windows) | [Guia do Linux](#linux-kde-plasma) |
 | **Bateria na bandeja** | Barra embaixo do ícone do fone | Porcentagem embaixo do ícone do fone |
-| **Idioma** | Inglês ou português, em Ajustes | Segue o sistema (inglês ou português) |
+| **Idioma** | Inglês ou português (começa em inglês) | Inglês ou português (começa no idioma do sistema) |
 
 Os downloads ficam na página de [Releases](../../releases). As duas versões têm o mesmo visual e os mesmos controles do fone.
 
@@ -45,7 +45,7 @@ Os downloads ficam na página de [Releases](../../releases). As duas versões t�
 |---|---|
 | ![Aba Áudio](docs/img/audio.png) | ![Aba Voz](docs/img/voice.png) |
 
-No Windows, a interface abre em inglês (padrão) e também existe em português: Ajustes → Idioma. No Linux, segue o idioma do sistema. O menu da bandeja acompanha. Os prints acima estão em inglês.
+A interface existe em inglês e português: Ajustes → Idioma. No Windows ela começa em inglês e, no Linux, no idioma do sistema. O menu da bandeja acompanha. Os prints acima estão em inglês.
 
 ## Requisitos
 
@@ -69,8 +69,7 @@ Criar uma tag `v*` no GitHub também gera o executável pelo GitHub Actions.
 
 ### Linux (KDE Plasma)
 
-A versão Linux é um app nativo em Qt Quick, com o mesmo visual da versão Windows. Segue o idioma do
-sistema e compartilha só o código do protocolo (`n9core.py`) e as fontes. Desenvolvida no Kubuntu 26.04 (Wayland).
+A versão Linux é um app nativo em Qt Quick, com o mesmo visual da versão Windows. Ela compartilha só o código do protocolo (`n9core.py`) e as fontes. Desenvolvida no Kubuntu 26.04 (Wayland).
 
 Baixe `n9ctrl_<versão>_all.deb` na página de [Releases](../../releases) e instale:
 

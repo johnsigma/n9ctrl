@@ -14,7 +14,7 @@ Row {
         model: raiz.opcoes
         Chip {
             required property var modelData
-            text: ctl.t(modelData[1])
+            text: Tema.t(modelData[1])
             ativo: raiz.atual === modelData[0]
             enabled: !ctl.ocupado
             onClicked: {

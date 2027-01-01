@@ -20,4 +20,7 @@ QtObject {
     readonly property color ok: "#3ef0b0"
     readonly property string fonte: "Chakra Petch"
     readonly property string display: "Audiowide"
+
+    // Ler ctl.idioma faz os textos serem refeitos quando o idioma muda.
+    function t(s) { return ctl.idioma ? ctl.t(s) : s }
 }

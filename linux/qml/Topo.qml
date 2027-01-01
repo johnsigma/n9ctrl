@@ -72,7 +72,7 @@ Rectangle {
             }
             Texto { text: janela.situacaoTexto; color: "#cbbef5"; font.pixelSize: 13 }
         }
-        Texto { text: ctl.t("USB 2.4 GHz dongle"); visible: ctl.situacao === "ok"; color: "#cbbef5"; font.pixelSize: 13 }
+        Texto { text: Tema.t("USB 2.4 GHz dongle"); visible: ctl.situacao === "ok"; color: "#cbbef5"; font.pixelSize: 13 }
     }
 
     Column {
@@ -96,7 +96,7 @@ Rectangle {
                 }
             }
         }
-        Titulo { text: ctl.t("Battery"); color: Tema.apagado; topPadding: 0; anchors.right: parent.right }
+        Titulo { text: Tema.t("Battery"); color: Tema.apagado; topPadding: 0; anchors.right: parent.right }
     }
     Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Tema.linhaForte }
 }

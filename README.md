@@ -16,7 +16,7 @@ other settings without picking up your phone.
 | **Download** | `N9Ctrl.exe` | `n9ctrl_<version>_all.deb` |
 | **Install** | [Windows guide](#windows) | [Linux guide](#linux-kde-plasma) |
 | **Battery in the tray** | Bar under the headset icon | Percentage under the headset icon |
-| **Language** | English or Portuguese, in Settings | Follows the system (English or Portuguese) |
+| **Language** | English or Portuguese (starts in English) | English or Portuguese (starts in the system language) |
 
 Downloads are on the [Releases](../../releases) page. Both versions have the same look and the same headset controls.
 
@@ -45,7 +45,7 @@ Downloads are on the [Releases](../../releases) page. Both versions have the sam
 |---|---|
 | ![Audio tab](docs/img/audio.png) | ![Voice tab](docs/img/voice.png) |
 
-On Windows, the interface is in English by default and also available in Brazilian Portuguese (Settings → Language). On Linux it follows the system language. The tray menu uses the same language.
+The interface is available in English and Brazilian Portuguese (Settings → Language). It starts in English on Windows and in the system language on Linux. The tray menu uses the same language.
 
 ## Requirements
 
@@ -69,8 +69,7 @@ To build the executable yourself, run `run.bat` once and then `build.bat`
 
 ### Linux (KDE Plasma)
 
-The Linux version is a native Qt Quick app with the same look as the Windows version. It follows
-the system language and shares only the protocol code (`n9core.py`) and the fonts. Developed on Kubuntu 26.04 (Wayland).
+The Linux version is a native Qt Quick app with the same look as the Windows version. It shares only the protocol code (`n9core.py`) and the fonts. Developed on Kubuntu 26.04 (Wayland).
 
 Download `n9ctrl_<version>_all.deb` from the [Releases](../../releases) page and install it:
 

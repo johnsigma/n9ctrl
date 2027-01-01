@@ -32,6 +32,7 @@ ICONE = AQUI / "icone.svg"
 FONTES = AQUI.parent / "ui" / "fonts"         # as mesmas da versao Windows
 MODOS = (("anc", "Noise cancelling"), ("ambiente", "Ambient sound"), ("off", "Off"))
 PADRAO = {"fechar_para_bandeja": True, "notificar_bateria": True}
+IDIOMAS = ("en", "pt")
 log = logging.getLogger("n9ctrl")
 
 
@@ -79,6 +80,8 @@ class Config(dict):
         try:
             lido = json.loads(CONFIG.read_text(encoding="utf-8"))
             self.update({k: bool(lido[k]) for k in PADRAO if k in lido})
+            if lido.get("idioma") in IDIOMAS:      # sem escolha: segue o sistema
+                self["idioma"] = lido["idioma"]
         except FileNotFoundError:
             pass
         except (OSError, ValueError, TypeError):
@@ -98,16 +101,18 @@ class Controle(QObject):
     mudou = pyqtSignal()
     ajustesMudou = pyqtSignal()
     ocupadoMudou = pyqtSignal()
+    idiomaMudou = pyqtSignal()
     concluido = pyqtSignal(bool)
     _recebido = pyqtSignal(object)
     _terminou = pyqtSignal(bool)
 
-    def __init__(self, t, criar_n9):
+    def __init__(self, idioma_sistema, criar_n9):
         super().__init__()
-        self._t = t
         self._ocupado = False
         self._sem_permissao = False
         self.config = Config()
+        self._idioma = self.config.get("idioma") or ("pt" if idioma_sistema.lower().startswith("pt") else "en")
+        self._t = tradutor(self._idioma)
         self._fila = ThreadPoolExecutor(max_workers=1, thread_name_prefix="comando")
         self._recebido.connect(self._ao_receber)
         self._terminou.connect(self._ao_terminar)
@@ -169,6 +174,24 @@ class Controle(QObject):
     @pyqtProperty("QVariantMap", notify=ajustesMudou)
     def ajustes(self):
         return dict(self.config, iniciar_com_sessao=INICIO.exists())
+
+    @pyqtProperty(str, notify=idiomaMudou)
+    def idioma(self):
+        return self._idioma
+
+    @pyqtSlot(str, result=bool)
+    def definirIdioma(self, idioma):
+        if idioma not in IDIOMAS:
+            return False
+        self.config["idioma"] = idioma
+        try:
+            self.config.salvar()
+        except OSError:
+            log.exception("idioma")
+            return False
+        self._idioma, self._t = idioma, tradutor(idioma)
+        self.idiomaMudou.emit()
+        return True
 
     @pyqtSlot(str, result=str)
     def t(self, s):
@@ -263,7 +286,7 @@ def desenhar_icone(bateria, modo):
 class Bandeja(QObject):
     def __init__(self, ctl, alternar, abrir, sair):
         super().__init__()
-        self.ctl, self.t = ctl, ctl._t
+        self.ctl, self.t = ctl, ctl.t
         self._avisou = False
         self._desenho = (None, None)
         self.icone = QSystemTrayIcon(desenhar_icone(None, None))
@@ -274,21 +297,31 @@ class Bandeja(QObject):
         grupo = QActionGroup(self)
         self.modos = {}
         for m, nome in MODOS:
-            a = QAction(self.t(nome), self.menu, checkable=True)
+            a = QAction(self.menu, checkable=True)
             a.triggered.connect(lambda _=False, m=m: ctl.definirModo(m))
             grupo.addAction(a)
             self.menu.addAction(a)
             self.modos[m] = a
         self.menu.addSeparator()
-        self.menu.addAction(QIcon.fromTheme("window"), self.t("Open N9Ctrl")).triggered.connect(lambda: abrir())
-        self.menu.addAction(QIcon.fromTheme("application-exit"), self.t("Exit")).triggered.connect(lambda: sair())
+        self.abrir = self.menu.addAction(QIcon.fromTheme("window"), "")
+        self.abrir.triggered.connect(lambda: abrir())
+        self.sair = self.menu.addAction(QIcon.fromTheme("application-exit"), "")
+        self.sair.triggered.connect(lambda: sair())
         self.icone.setContextMenu(self.menu)
         self.icone.activated.connect(
             lambda r: alternar() if r == QSystemTrayIcon.ActivationReason.Trigger else None)
         ctl.mudou.connect(self.atualizar)
         ctl.concluido.connect(self.atualizar)
-        self.atualizar()
+        ctl.idiomaMudou.connect(self.traduzir)
+        self.traduzir()
         self.icone.show()
+
+    def traduzir(self):
+        for m, nome in MODOS:
+            self.modos[m].setText(self.t(nome))
+        self.abrir.setText(self.t("Open N9Ctrl"))
+        self.sair.setText(self.t("Exit"))
+        self.atualizar()
 
     def atualizar(self, *_):
         e, sit = self.ctl.estado, self.ctl.situacao
@@ -315,7 +348,7 @@ class Bandeja(QObject):
             self._avisou = False
         elif bateria <= 15 and not self._avisou and self.ctl.config["notificar_bateria"]:
             self._avisou = True
-            self.icone.showMessage(self.t("Low battery"), self.t("Headset battery at {b}%.", b=bateria),
+            self.icone.showMessage(self.t("Low battery"), self.t("Headset battery at {b}%.").format(b=bateria),
                                    QIcon.fromTheme("battery-low"))
 
 
@@ -372,7 +405,7 @@ def main():
             log.warning("fonte nao carregou: %s", f.name)
 
     from n9core import N9
-    ctl = Controle(tradutor(QLocale.system().name()), N9)
+    ctl = Controle(QLocale.system().name(), N9)
     motor = QQmlApplicationEngine()
     motor.rootContext().setContextProperty("ctl", ctl)
     motor.load(QUrl.fromLocalFile(str(AQUI / "qml" / "Main.qml")))

@@ -16,7 +16,7 @@ Window {
     property string aba: "ruido"              // ruido | audio | voz | ajustes
     readonly property bool compacta: width < 760
     readonly property bool lido: Object.keys(ctl.estado.rec).length > 0
-    readonly property string situacaoTexto: ctl.t({ permissao: "No access to the dongle", dongle: "Dongle not found",
+    readonly property string situacaoTexto: Tema.t({ permissao: "No access to the dongle", dongle: "Dongle not found",
         fone: "Headset off or out of range", ok: "Connected" }[ctl.situacao])
     property string ultima: "ruido"
 
@@ -26,7 +26,7 @@ Window {
 
     Connections {
         target: ctl
-        function onConcluido(ok) { if (!ok) janela.avisar(ctl.t("The headset didn't confirm this change.")) }
+        function onConcluido(ok) { if (!ok) janela.avisar(Tema.t("The headset didn't confirm this change.")) }
     }
 
     component ItemLateral: T.AbstractButton {
@@ -93,20 +93,20 @@ Window {
                         Texto { text: "Ctrl"; color: Tema.ciano; font { family: Tema.display; pixelSize: 17; weight: Font.Normal } }
                     }
                 }
-                Titulo { text: ctl.t("Devices"); visible: !janela.compacta; Layout.leftMargin: 6; topPadding: 0 }
+                Titulo { text: Tema.t("Devices"); visible: !janela.compacta; Layout.leftMargin: 6; topPadding: 0 }
                 ItemLateral {
                     cartao: true
                     text: "AKG N9 Hybrid"
                     ativo: janela.aba !== "ajustes"
-                    sub: ctl.situacao === "ok" ? ctl.t("Connected") + (ctl.estado.bateria != null ? " · " + ctl.estado.bateria + "%" : "")
-                         : ctl.situacao === "fone" ? ctl.t("Headset off") : janela.situacaoTexto
+                    sub: ctl.situacao === "ok" ? Tema.t("Connected") + (ctl.estado.bateria != null ? " · " + ctl.estado.bateria + "%" : "")
+                         : ctl.situacao === "fone" ? Tema.t("Headset off") : janela.situacaoTexto
                     svg: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>'
                     onClicked: janela.ir(janela.ultima)
                 }
                 Rectangle { Layout.fillWidth: true; Layout.margins: 6; implicitHeight: 1; color: Tema.linha }
                 ItemLateral {
                     objectName: "ajustes"
-                    text: ctl.t("Settings")
+                    text: Tema.t("Settings")
                     ativo: janela.aba === "ajustes"
                     svg: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'
                     onClicked: janela.ir("ajustes")
@@ -132,7 +132,7 @@ Window {
                             id: abaBotao
                             required property var modelData
                             readonly property bool ativo: janela.aba === modelData[0]
-                            text: ctl.t(modelData[1])
+                            text: Tema.t(modelData[1])
                             implicitWidth: rotulo.implicitWidth + 32
                             implicitHeight: 40
                             hoverEnabled: true
@@ -185,12 +185,12 @@ Window {
         ColumnLayout {
             spacing: 8
             Texto {
-                text: ctl.situacao === "ok" ? ctl.t("Reading the headset's features…") : janela.situacaoTexto
+                text: ctl.situacao === "ok" ? Tema.t("Reading the headset's features…") : janela.situacaoTexto
                 font { family: Tema.display; pixelSize: 20; weight: Font.Normal }
                 horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; Layout.fillWidth: true; Layout.topMargin: 50
             }
             Texto {
-                text: ctl.t({ permissao: "Install the udev rule and plug the dongle in again.", dongle: "Plug in the USB dongle of the headset.",
+                text: Tema.t({ permissao: "Install the udev rule and plug the dongle in again.", dongle: "Plug in the USB dongle of the headset.",
                               fone: "Turn the headset on and wait for it to connect to the dongle.", ok: "" }[ctl.situacao])
                 color: Tema.apagado; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.Wrap; Layout.fillWidth: true
             }
@@ -230,8 +230,8 @@ Window {
             Row {
                 Layout.alignment: Qt.AlignRight
                 spacing: 8
-                Chip { text: ctl.t("Cancel"); focus: true; onClicked: dialogo.close() }
-                Chip { text: ctl.t("Continue"); ativo: true; onClicked: { dialogo.aceito = true; dialogo.close() } }
+                Chip { text: Tema.t("Cancel"); focus: true; onClicked: dialogo.close() }
+                Chip { text: Tema.t("Continue"); ativo: true; onClicked: { dialogo.aceito = true; dialogo.close() } }
             }
         }
     }

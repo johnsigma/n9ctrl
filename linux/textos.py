@@ -1,13 +1,15 @@
 """Textos em portugues, os mesmos de ui/i18n.js. O ingles e o texto-fonte."""
 
 PT = {
+    "Language": "Idioma",
+    "Interface and tray menu language.": "Idioma da interface e do menu da bandeja.",
     "Connection": "Conexão",
     "Headset output": "Saída do fone",
     "Choose whether the headset plays through the USB dongle or Bluetooth": "Escolhe se o fone toca pelo dongle USB ou pelo Bluetooth",
     "USB dongle": "Dongle USB",
     "Active source right now": "Fonte ativa agora",
     "P2 cable": "Cabo P2",
-    "The headset will leave the dongle and play over Bluetooth. N9Ctrl loses control until you switch back to the dongle (from the phone app or the headset button). Continue?": "O fone vai sair do dongle e tocar pelo Bluetooth. O N9Ctrl perde o controle até você voltar para o dongle (pelo app do celular ou pelo botão do fone). Continuar?",
+    "The headset will play audio from the device connected over Bluetooth instead of this PC. You can switch back to the dongle here. Continue?": "O fone vai tocar o áudio do aparelho conectado por Bluetooth, e não o deste PC. Dá para voltar para o dongle por aqui. Continuar?",
     "Noise cancelling": "Cancelamento",
     "Blocks the noise around you": "Bloqueia o ruído ao redor",
     "Lets outside sound in": "Deixa o som de fora entrar",
