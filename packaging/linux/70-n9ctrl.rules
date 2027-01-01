@@ -1,0 +1,3 @@
+# N9Ctrl: lets the user of the active local session talk to the AKG N9 Hybrid USB dongle.
+# The file number must stay below 73, where systemd applies the "uaccess" tag.
+ACTION!="remove", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0ecb", ATTRS{idProduct}=="20d9", TAG+="uaccess"

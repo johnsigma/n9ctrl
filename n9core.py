@@ -8,10 +8,14 @@ Formato (ver docs/PROTOCOL.md):
   RACE   : 05 <tipo> <len u16le> <id u16le> <payload>
 """
 import logging
+import sys
 import threading
 import time
 
-import hid
+if sys.platform == "linux":
+    import hidraw as hid      # o modulo "hid" usa libusb: nao informa a usage page e solta o driver do kernel
+else:
+    import hid
 
 VID, PID = 0x0ECB, 0x20D9
 HEADSET = 0x80
@@ -167,7 +171,8 @@ class N9:
     # ------------------------------------------------------------ conexao
     def _abrir(self):
         for i in hid.enumerate(VID, PID):
-            if i["usage_page"] == 0xFF13 and "&Col02" in i["path"].decode(errors="ignore"):
+            # no Linux todas as colecoes dividem o mesmo /dev/hidrawN; "&Col02" so existe no Windows
+            if i["usage_page"] == 0xFF13 and (sys.platform == "linux" or "&Col02" in i["path"].decode(errors="ignore")):
                 d = hid.device()
                 d.open_path(i["path"])
                 return d

@@ -1,14 +1,28 @@
 # N9Ctrl
 
-**Controle o fone AKG N9 Hybrid pelo Windows, através do dongle USB 2.4 GHz.**
+**Controle o fone AKG N9 Hybrid pelo Windows e pelo Linux, através do dongle USB 2.4 GHz.**
 
 [English](README.md)
 
-O app oficial da AKG só existe para celular. O N9Ctrl é um app leve de bandeja para Windows 11
+O app oficial da AKG só existe para celular. O N9Ctrl é um app leve de bandeja para Windows e Linux
 que conversa com o fone pelo dongle que vem na caixa. Assim dá para trocar o controle de ruído e
 a maioria das configurações sem pegar o celular.
 
-![Aba Ruído](docs/img/noise.png)
+## Disponível para Windows e Linux
+
+| | Windows | Linux |
+|---|---|---|
+| **Sistema** | Windows 10 e 11 | KDE Plasma (desenvolvido no Kubuntu 26.04, Wayland) |
+| **Download** | `N9Ctrl.exe` | `n9ctrl_<versão>_all.deb` |
+| **Instalação** | [Guia do Windows](#windows) | [Guia do Linux](#linux-kde-plasma) |
+| **Bateria na bandeja** | Barra embaixo do ícone do fone | Porcentagem embaixo do ícone do fone |
+| **Idioma** | Inglês ou português (começa em inglês) | Inglês ou português (começa no idioma do sistema) |
+
+Os downloads ficam na página de [Releases](../../releases). As duas versões têm o mesmo visual e os mesmos controles do fone.
+
+| Windows | Linux |
+|---|---|
+| ![Aba Ruído no Windows](docs/img/noise.png) | ![Aba Ruído no Linux](docs/img/linux.png) |
 
 > **Projeto não oficial.** Sem relação com a AKG ou a HARMAN, nem apoio delas.
 > "AKG" e "N9 Hybrid" são marcas dos seus donos e aparecem aqui só para indicar compatibilidade.
@@ -31,14 +45,17 @@ a maioria das configurações sem pegar o celular.
 |---|---|
 | ![Aba Áudio](docs/img/audio.png) | ![Aba Voz](docs/img/voice.png) |
 
-A interface abre em inglês (padrão) e também existe em português: Ajustes → Idioma. O menu da bandeja acompanha. Os prints acima estão em inglês.
+A interface existe em inglês e português: Ajustes → Idioma. No Windows ela começa em inglês e, no Linux, no idioma do sistema. O menu da bandeja acompanha. Os prints acima estão em inglês.
 
 ## Requisitos
 
-- Windows 10 ou 11 (com o WebView2, que já vem no Windows 11)
+- **Windows:** Windows 10 ou 11 (com o WebView2, que já vem no Windows 11)
+- **Linux:** KDE Plasma (testado no Kubuntu 26.04)
 - AKG N9 Hybrid com o dongle USB conectado (o fone precisa estar ligado ao dongle)
 
 ## Instalação
+
+### Windows
 
 **Opção 1 — executável:** baixe o `N9Ctrl.exe` na página de [Releases](../../releases) e abra.
 O SmartScreen do Windows pode avisar que o app não é assinado.
@@ -50,15 +67,42 @@ instala as dependências. Use `run-debug.bat` para ver erros num console.
 Para gerar o executável, rode `run.bat` uma vez e depois `build.bat` (sai em `dist\N9Ctrl.exe`).
 Criar uma tag `v*` no GitHub também gera o executável pelo GitHub Actions.
 
+### Linux (KDE Plasma)
+
+A versão Linux é um app nativo em Qt Quick, com o mesmo visual da versão Windows. Ela compartilha só o código do protocolo (`n9core.py`) e as fontes. Desenvolvida no Kubuntu 26.04 (Wayland).
+
+Baixe `n9ctrl_<versão>_all.deb` na página de [Releases](../../releases) e instale:
+
+```bash
+sudo apt install ./n9ctrl_*_all.deb
+```
+
+O pacote inclui uma regra udev que permite ao usuário da sessão ativa abrir o dongle sem root.
+Com ela, qualquer programa dessa sessão pode falar com o dongle, não só o N9Ctrl.
+
+Para rodar pelo código-fonte, instale as dependências e a regra e reconecte o dongle:
+
+```bash
+sudo apt install python3-hid python3-pyqt6 python3-pyqt6.qtqml python3-pyqt6.qtquick \
+  qml6-module-qtquick-window qml6-module-qtquick-layouts qml6-module-qtquick-templates qml6-module-qtquick-controls qt6-svg-plugins
+sudo install -m 644 packaging/linux/70-n9ctrl.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+python3 linux/n9ctrl.py
+```
+
+`packaging/linux/build-deb.sh` gera o pacote em `dist/`. As configurações ficam em
+`~/.config/n9ctrl` e o log em `~/.local/state/n9ctrl`. O ícone da bandeja mostra a
+porcentagem da bateria.
+
 ## Como funciona
 
 O dongle tem um canal HID do fabricante que leva comandos **RACE** (Airoha) até o fone.
-O N9Ctrl usa [hidapi](https://github.com/trezor/cython-hidapi) nesse canal,
+As duas versões usam [hidapi](https://github.com/trezor/cython-hidapi) nesse canal. A versão Windows usa
 [pywebview](https://pywebview.flowrl.com/) na janela e
-[pystray](https://github.com/moses-palmer/pystray) no ícone da bandeja.
+[pystray](https://github.com/moses-palmer/pystray) no ícone da bandeja; a versão Linux usa Qt Quick (PyQt6) nos dois.
 Os comandos estão documentados em [docs/PROTOCOL.md](docs/PROTOCOL.md) (em inglês).
 
-As configurações e um log pequeno ficam em `%APPDATA%\N9Ctrl`.
+No Windows, as configurações e um log pequeno ficam em `%APPDATA%\N9Ctrl`.
 
 ## Segurança
 
